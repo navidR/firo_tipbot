@@ -48,11 +48,11 @@ class FiroWalletAPI:
         Fetch list of txs
     """
 
-    def get_txs_list(self):
+    def get_txs_list(self, count=100, skip=0):
         response = requests.post(
             self.httpprovider,
             data=json.dumps(
-                {"jsonrpc": "1.0", "id": 2, "method": "listtransactions", "params": ["*", 100]}
+                {"jsonrpc": "1.0", "id": 2, "method": "listtransactions", "params": ["*", count, skip]}
             )).json()
 
         return response
@@ -97,10 +97,7 @@ class FiroWalletAPI:
                     "jsonrpc": "1.0",
                     "id": 4,
                     "method": "gettransaction",
-                    "params":
-                        {
-                            "txid": "%s" % tx_id
-                        }
+                    "params": [tx_id]
                 })).json()
 
         print(response)
